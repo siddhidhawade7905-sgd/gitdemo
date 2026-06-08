@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDC Store – Shop Smart, Live Better</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1E3A8A;
+  --primary-light: #2d52b8;
+  --primary-dark: #152c6b;
+  --secondary: #F97316;
+  --secondary-light: #fb923c;
+  --bg: #FFFFFF;
+  --bg2: #F0F4FF;
+  --bg3: #E8EEFF;
+  --text: #1F2937;
+  --text2: #4B5563;
+  --text3: #9CA3AF;
+  --border: #E5E7EB;
+  --card: #FFFFFF;
+  --shadow: rgba(30,58,138,0.10);
+  --shadow2: rgba(30,58,138,0.18);
+  --nav-bg: rgba(255,255,255,0.97);
+  --footer-bg: #0f2261;
+  --input-bg: #F9FAFB;
+  --badge-bg: #FEF3C7;
+  --badge-text: #92400E;
+  --success: #10B981;
+  --danger: #EF4444;
+}
+[data-theme="dark"] {
+  --bg: #0d1b3e;
+  --bg2: #142250;
+  --bg3: #1a2c61;
+  --text: #F1F5F9;
+  --text2: #CBD5E1;
+  --text3: #64748B;
+  --border: #1e3a8a44;
+  --card: #142250;
+  --shadow: rgba(0,0,0,0.3);
+  --shadow2: rgba(0,0,0,0.5);
+  --nav-bg: rgba(13,27,62,0.97);
+  --input-bg: #1a2c61;
+  --badge-bg: #92400E33;
+  --badge-text: #FCD34D;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6}
+h1,h2,h3,h4,h5{font-family:'Sora',sans-serif;font-weight:700;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;width:100%;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:66px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.45rem;color:var(--primary)}
+.logo span{color:var(--secondary)}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0}
+.nav-search{flex:1;max-width:420px;display:flex;align-items:center;background:var(--input-bg);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.nav-search:focus-within{border-color:var(--primary)}
+.nav-search input{flex:1;padding:10px 14px;background:transparent;border:none;color:var(--text);font-size:.95rem;font-family:inherit}
+.nav-search input::placeholder{color:var(--text3)}
+.nav-search input:focus{outline:none}
+.nav-search button{padding:10px 16px;background:var(--primary);color:#fff;border:none;font-size:.95rem;transition:background .2s}
+.nav-search button:hover{background:var(--primary-light)}
+.nav-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nav-icon-btn{position:relative;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--text2);font-size:1.05rem;transition:all .2s;border:1.5px solid transparent}
+.nav-icon-btn:hover{background:var(--bg2);color:var(--primary);border-color:var(--border)}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--secondary);color:#fff;font-size:.6rem;font-family:'Sora',sans-serif;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.nav-cta{padding:9px 20px;background:linear-gradient(135deg,var(--secondary),var(--secondary-light));color:#fff;border-radius:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.88rem;transition:all .2s;white-space:nowrap}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:8px;background:transparent;color:var(--text)}
+.hamburger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:.3s}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 45%,#0a1840 100%);position:relative;display:flex;align-items:center;overflow:hidden;padding-top:66px}
+.hero-bg-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-shape{position:absolute;border-radius:50%;opacity:.07;background:#fff}
+.hero-shape:nth-child(1){width:600px;height:600px;top:-200px;right:-100px}
+.hero-shape:nth-child(2){width:350px;height:350px;bottom:-100px;left:10%;background:var(--secondary)}
+.hero-shape:nth-child(3){width:180px;height:180px;top:30%;left:5%;opacity:.05}
+.hero-grid{max-width:1320px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-content{color:#fff}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.35);color:#FB923C;padding:6px 16px;border-radius:100px;font-size:.82rem;font-weight:600;margin-bottom:24px;animation:fadeSlideUp .6s ease both}
+.hero-h1{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;line-height:1.08;margin-bottom:20px;animation:fadeSlideUp .6s .1s ease both}
+.hero-h1 .accent{color:var(--secondary)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);margin-bottom:32px;max-width:460px;animation:fadeSlideUp .6s .2s ease both}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;animation:fadeSlideUp .6s .25s ease both}
+.hero-tag{padding:5px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:100px;color:rgba(255,255,255,.9);font-size:.82rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;animation:fadeSlideUp .6s .3s ease both}
+.btn-hero-primary{padding:14px 32px;background:var(--secondary);color:#fff;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px;transition:all .25s}
+.btn-hero-primary:hover{background:var(--secondary-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,.4)}
+.btn-hero-secondary{padding:14px 28px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;font-family:'Sora',sans-serif;font-weight:600;font-size:.97rem;transition:all .25s}
+.btn-hero-secondary:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:40px;animation:fadeSlideUp .6s .4s ease both}
+.hero-stat .num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;color:#fff}
+.hero-stat .label{font-size:.8rem;color:rgba(255,255,255,.6)}
+.hero-visual{position:relative;animation:fadeSlideUp .7s .2s ease both}
+.hero-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-product-card{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:20px;text-align:center;transition:transform .3s}
+.hero-product-card:hover{transform:translateY(-4px)}
+.hero-product-card .emoji{font-size:2.5rem;margin-bottom:12px;display:block}
+.hero-product-card .pname{font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:4px}
+.hero-product-card .pprice{color:var(--secondary);font-weight:700;font-size:1rem}
+
+/* ===== SECTIONS ===== */
+.section{padding:80px 24px}
+.section-inner{max-width:1320px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:52px}
+.section-label{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary);margin-bottom:10px}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--text);margin-bottom:12px}
+.section-sub{font-size:1rem;color:var(--text2);max-width:520px;margin:0 auto}
+.divider{width:52px;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:4px;margin:18px auto 0}
+
+/* ===== CATEGORIES ===== */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:28px 16px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--secondary));opacity:0;transition:opacity .3s}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover .cat-icon,.cat-card:hover .cat-name{color:#fff;position:relative}
+.cat-icon{font-size:2.4rem;margin-bottom:14px;display:block;transition:color .3s;position:relative;z-index:1}
+.cat-name{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;color:var(--text);transition:color .3s;position:relative;z-index:1}
+.cat-count{font-size:.78rem;color:var(--text3);position:relative;z-index:1;transition:color .3s}
+.cat-card:hover .cat-count{color:rgba(255,255,255,.7)}
+
+/* ===== PRODUCTS ===== */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.product-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;transition:all .25s;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px var(--shadow2);border-color:var(--primary)}
+.product-img-wrap{height:200px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--secondary);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:100px;font-family:'Sora',sans-serif}
+.wishlist-btn{position:absolute;top:12px;right:12px;width:34px;height:34px;background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.9rem;transition:all .2s;border:1.5px solid var(--border)}
+.wishlist-btn:hover,.wishlist-btn.active{color:#EF4444;border-color:#EF4444;background:#FEF2F2}
+.product-info{padding:16px}
+.product-name{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:6px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-rating{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.stars{color:#F59E0B;font-size:.8rem}
+.rating-count{font-size:.78rem;color:var(--text3)}
+.product-price-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.product-price{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;color:var(--primary)}
+.product-old-price{font-size:.85rem;color:var(--text3);text-decoration:line-through}
+.product-discount{font-size:.75rem;font-weight:700;color:var(--success);background:#D1FAE5;padding:2px 7px;border-radius:100px}
+.btn-add-cart{width:100%;padding:10px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-radius:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .25s}
+.btn-add-cart:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ===== WHY CHOOSE US ===== */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.why-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:32px 24px;text-align:center;transition:all .25s}
+.why-card:hover{border-color:var(--secondary);box-shadow:0 8px 28px var(--shadow)}
+.why-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 18px;background:linear-gradient(135deg,var(--bg2),var(--bg3))}
+.why-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:8px;color:var(--text)}
+.why-desc{font-size:.87rem;color:var(--text2);line-height:1.6}
+
+/* ===== REVIEWS ===== */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.review-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:26px;transition:all .25s}
+.review-card:hover{border-color:var(--primary);box-shadow:0 8px 24px var(--shadow)}
+.reviewer{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.reviewer-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.reviewer-name{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;color:var(--text)}
+.reviewer-loc{font-size:.78rem;color:var(--text3)}
+.review-text{font-size:.9rem;color:var(--text2);line-height:1.7;font-style:italic}
+.review-stars{color:#F59E0B;font-size:.85rem;margin-bottom:10px}
+
+/* ===== SHOP PAGE ===== */
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.sidebar{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:24px;position:sticky;top:84px}
+.sidebar-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.filter-group{margin-bottom:24px}
+.filter-label{font-size:.82rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:block}
+.filter-check{display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;font-size:.9rem;color:var(--text2)}
+.filter-check input{accent-color:var(--primary);width:16px;height:16px}
+.price-range{display:flex;flex-direction:column;gap:10px}
+.price-inputs{display:flex;gap:8px}
+.price-input{flex:1;padding:8px 10px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:.85rem;font-family:inherit}
+.price-input:focus{outline:none;border-color:var(--primary)}
+.shop-main{}
+.shop-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.shop-toolbar .result-count{font-size:.9rem;color:var(--text2);margin-right:auto}
+.sort-select{padding:9px 14px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.88rem}
+.sort-select:focus{outline:none;border-color:var(--primary)}
+.view-btns{display:flex;gap:6px}
+.view-btn{width:36px;height:36px;border-radius:8px;background:transparent;border:1.5px solid var(--border);color:var(--text2);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.view-btn.active,.view-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ===== CART ===== */
+.cart-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.cart-items{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden}
+.cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:'Sora',sans-serif;font-weight:700}
+.clear-cart{font-size:.85rem;color:var(--danger);font-weight:500;cursor:pointer}
+.cart-item{padding:18px 24px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center}
+.cart-item:last-child{border-bottom:none}
+.cart-item-img{width:80px;height:80px;background:var(--bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.cart-item-name{font-family:'Sora',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.cart-item-price{font-size:.85rem;color:var(--text2)}
+.qty-ctrl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.qty-btn{width:28px;height:28px;border-radius:6px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qty-btn:hover{background:var(--primary);color:#fff}
+.qty-num{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;min-width:24px;text-align:center}
+.remove-btn{color:var(--text3);font-size:1rem;transition:color .2s;padding:4px}
+.remove-btn:hover{color:var(--danger)}
+.cart-summary{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:24px}
+.summary-title{font-family:'Sora',sans-serif;font-weight:700;margin-bottom:20px;font-size:1.05rem}
+.summary-row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:12px;color:var(--text2)}
+.summary-total{display:flex;justify-content:space-between;font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);padding-top:14px;border-top:1.5px solid var(--border);margin-top:6px}
+.coupon-row{display:flex;gap:8px;margin:18px 0}
+.coupon-input{flex:1;padding:10px 12px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.88rem}
+.coupon-input:focus{outline:none;border-color:var(--primary)}
+.btn-apply{padding:10px 16px;background:var(--primary);color:#fff;border-radius:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.85rem}
+.btn-checkout{width:100%;padding:14px;background:linear-gradient(135deg,var(--secondary),var(--secondary-light));color:#fff;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .25s;margin-top:16px}
+.btn-checkout:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ===== CHECKOUT ===== */
+.checkout-layout{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.checkout-form-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:28px}
+.form-section-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:.83rem;font-weight:600;color:var(--text2)}
+.form-input,.form-select,.form-textarea{padding:11px 14px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.92rem;transition:border-color .2s;width:100%}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--primary)}
+.form-textarea{resize:vertical;min-height:80px}
+.payment-options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.payment-option{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s}
+.payment-option:hover,.payment-option.selected{border-color:var(--primary);background:var(--bg2)}
+.payment-option input{accent-color:var(--primary);width:16px;height:16px}
+.payment-option .pmethod{font-weight:500;font-size:.92rem}
+.payment-option .picon{font-size:1.3rem;width:28px;text-align:center}
+
+/* ===== AUTH ===== */
+.auth-card{max-width:420px;margin:0 auto;background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:36px 32px}
+.auth-logo{text-align:center;margin-bottom:28px}
+.auth-title{font-family:'Sora',sans-serif;font-weight:800;font-size:1.7rem;color:var(--text);margin-bottom:6px}
+.auth-sub{font-size:.9rem;color:var(--text2);margin-bottom:24px;text-align:center}
+.auth-form{display:flex;flex-direction:column;gap:14px}
+.auth-btn{padding:13px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;transition:all .25s}
+.auth-btn:hover{opacity:.9;transform:translateY(-1px)}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--text3);font-size:.85rem;margin:8px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-links{display:flex;justify-content:space-between;font-size:.85rem;margin-top:4px}
+.auth-links a{color:var(--primary);font-weight:500}
+.auth-switch{text-align:center;margin-top:20px;font-size:.9rem;color:var(--text2)}
+.auth-switch a{color:var(--secondary);font-weight:600}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:18px}
+.contact-item{display:flex;align-items:flex-start;gap:14px;padding:18px;background:var(--card);border:1.5px solid var(--border);border-radius:14px}
+.contact-item-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-item-text .label{font-size:.78rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.contact-item-text .value{font-size:.95rem;color:var(--text);font-weight:500}
+.map-placeholder{background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--text3);font-size:.9rem;margin-top:6px}
+.map-placeholder i{font-size:2.5rem;color:var(--primary);opacity:.5}
+
+/* ===== ADMIN ===== */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 66px)}
+.admin-sidebar{background:var(--primary);padding:24px 0;position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto}
+.admin-sidebar-title{padding:0 20px 16px;font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+.admin-nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;color:rgba(255,255,255,.75);font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.admin-nav-item:hover,.admin-nav-item.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--secondary)}
+.admin-nav-item i{width:18px;text-align:center}
+.admin-main{padding:28px;background:var(--bg2)}
+.admin-header{margin-bottom:28px}
+.admin-title{font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;color:var(--text)}
+.admin-sub{font-size:.9rem;color:var(--text2);margin-top:4px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-bottom:28px}
+.stat-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:22px;display:flex;align-items:center;gap:16px}
+.stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.stat-icon.blue{background:rgba(30,58,138,.1);color:var(--primary)}
+.stat-icon.orange{background:rgba(249,115,22,.1);color:var(--secondary)}
+.stat-icon.green{background:rgba(16,185,129,.1);color:#10B981}
+.stat-icon.red{background:rgba(239,68,68,.1);color:#EF4444}
+.stat-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.55rem;color:var(--text)}
+.stat-lbl{font-size:.8rem;color:var(--text3);margin-top:2px}
+.admin-table-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;overflow:hidden}
+.admin-table-header{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.admin-table-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.97rem}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{padding:12px 18px;background:var(--bg2);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);text-align:left;border-bottom:1px solid var(--border)}
+.admin-table td{padding:14px 18px;font-size:.88rem;color:var(--text2);border-bottom:1px solid var(--border)}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--bg2)}
+.status-badge{padding:3px 10px;border-radius:100px;font-size:.74rem;font-weight:700}
+.status-badge.delivered{background:#D1FAE5;color:#065F46}
+.status-badge.pending{background:#FEF3C7;color:#92400E}
+.status-badge.processing{background:#DBEAFE;color:#1E40AF}
+.status-badge.cancelled{background:#FEE2E2;color:#991B1B}
+.action-btns{display:flex;gap:6px}
+.action-btn{padding:4px 10px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s}
+.action-btn.edit{background:rgba(30,58,138,.1);color:var(--primary)}
+.action-btn.delete{background:rgba(239,68,68,.1);color:#EF4444}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--footer-bg);color:rgba(255,255,255,.8);padding:60px 24px 24px}
+.footer-inner{max-width:1320px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:#fff;margin-bottom:14px;display:flex}
+.footer-brand p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.6);max-width:280px}
+.footer-socials{display:flex;gap:10px;margin-top:18px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:.9rem;transition:all .2s}
+.social-btn:hover{background:var(--secondary);color:#fff}
+.footer-col-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;color:#fff;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:.87rem;color:rgba(255,255,255,.6);transition:color .2s}
+.footer-links a:hover{color:var(--secondary)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.83rem;color:rgba(255,255,255,.45)}
+
+/* ===== PAGES ===== */
+.page{display:none}
+.page.active{display:block}
+.page-hero{background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:52px 24px;color:#fff;text-align:center}
+.page-hero h2{font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;margin-bottom:8px}
+.page-hero p{color:rgba(255,255,255,.75);font-size:.95rem}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:.83rem;color:rgba(255,255,255,.6);justify-content:center;margin-top:10px}
+.breadcrumb a{color:rgba(255,255,255,.7)}
+.breadcrumb span{color:rgba(255,255,255,.4)}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;min-width:260px;max-width:340px;box-shadow:0 8px 28px var(--shadow2);animation:slideInRight .3s ease}
+.toast.success .toast-icon{color:var(--success)}
+.toast.error .toast-icon{color:var(--danger)}
+.toast-icon{font-size:1.1rem}
+.toast-msg{font-size:.88rem;font-weight:500;color:var(--text)}
+
+/* ===== WHATSAPP ===== */
+.whatsapp-btn{position:fixed;bottom:80px;right:24px;z-index:998;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;box-shadow:0 4px 18px rgba(37,211,102,.4);transition:all .25s}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(37,211,102,.5)}
+
+/* ===== DARK MODE TOGGLE ===== */
+.dark-toggle{position:fixed;bottom:24px;right:24px;z-index:999;width:44px;height:44px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:0 4px 14px var(--shadow2);transition:all .25s}
+.dark-toggle:hover{transform:scale(1.1)}
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.mobile-nav-inner{display:flex;justify-content:space-around;align-items:center}
+.mobile-nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 12px;color:var(--text3);font-size:.65rem;font-family:'Sora',sans-serif;font-weight:500;cursor:pointer;border-radius:8px;transition:color .2s}
+.mobile-nav-btn i{font-size:1.2rem}
+.mobile-nav-btn.active,.mobile-nav-btn:hover{color:var(--primary)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .shop-layout{grid-template-columns:1fr}.sidebar{display:none}
+  .checkout-layout{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}.hero-visual{display:none}
+  .nav-search{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:block}
+  body{padding-bottom:70px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .form-grid{grid-template-columns:1fr}
+  .hero{min-height:auto;padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer">
+      <div class="logo-icon"><i class="fas fa-store"></i></div>
+      MIDC<span>Store</span>
+    </div>
+    <div class="nav-search">
+      <input type="text" placeholder="Search products, categories...">
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    <div class="nav-links">
+      <button class="nav-icon-btn" onclick="showPage('home')" title="Home"><i class="fas fa-home"></i></button>
+      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist"><i class="fas fa-heart"></i><span class="badge">2</span></button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge" id="cart-count">3</span></button>
+      <button class="nav-icon-btn" onclick="showPage('auth')" title="Account"><i class="fas fa-user"></i></button>
+      <button class="nav-cta" onclick="showPage('shop')">Shop Now</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toasts"></div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp-btn" href="https://wa.me/919999999999" target="_blank" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- DARK MODE -->
+<button class="dark-toggle" onclick="toggleDark()" title="Toggle Dark Mode"><i class="fas fa-moon" id="dark-icon"></i></button>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <div class="mobile-nav-btn active" onclick="showPage('home')"><i class="fas fa-home"></i>Home</div>
+    <div class="mobile-nav-btn" onclick="showPage('shop')"><i class="fas fa-store"></i>Shop</div>
+    <div class="mobile-nav-btn" onclick="showPage('wishlist')"><i class="fas fa-heart"></i>Wishlist</div>
+    <div class="mobile-nav-btn" onclick="showPage('cart')"><i class="fas fa-shopping-cart"></i>Cart</div>
+    <div class="mobile-nav-btn" onclick="showPage('auth')"><i class="fas fa-user"></i>Account</div>
+  </div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> New Arrivals Every Day</div>
+        <h1 class="hero-h1">MIDC Store –<br><span class="accent">Shop Smart,</span><br>Live Better</h1>
+        <p class="hero-sub">Your one-stop destination for quality products at affordable prices. Trusted by thousands across India.</p>
+        <div class="hero-tags">
+          <span class="hero-tag">✓ Quality Products</span>
+          <span class="hero-tag">✓ Secure Shopping</span>
+          <span class="hero-tag">✓ Fast Delivery</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-hero-primary" onclick="showPage('shop')"><i class="fas fa-shopping-bag"></i> Shop Now</button>
+          <button class="btn-hero-secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><i class="fas fa-th"></i> Explore Categories</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">50K+</div><div class="label">Happy Customers</div></div>
+          <div class="hero-stat"><div class="num">10K+</div><div class="label">Products</div></div>
+          <div class="hero-stat"><div class="num">99.8%</div><div class="label">Satisfaction</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-grid">
+          <div class="hero-product-card"><span class="emoji">📱</span><div class="pname">Smartphones</div><div class="pprice">from ₹4,999</div></div>
+          <div class="hero-product-card"><span class="emoji">👗</span><div class="pname">Fashion</div><div class="pprice">from ₹299</div></div>
+          <div class="hero-product-card"><span class="emoji">🏠</span><div class="pname">Home & Kitchen</div><div class="pprice">from ₹199</div></div>
+          <div class="hero-product-card"><span class="emoji">📚</span><div class="pname">Books & More</div><div class="pprice">from ₹99</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Browse</span>
+        <h2 class="section-title">Featured Categories</h2>
+        <p class="section-sub">Explore our wide range of product categories curated just for you</p>
+        <div class="divider"></div>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="filterCategory('Electronics')"><span class="cat-icon">📱</span><div class="cat-name">Electronics</div><div class="cat-count">1,240 products</div></div>
+        <div class="cat-card" onclick="filterCategory('Fashion')"><span class="cat-icon">👗</span><div class="cat-name">Fashion</div><div class="cat-count">3,500 products</div></div>
+        <div class="cat-card" onclick="filterCategory('Home')"><span class="cat-icon">🏠</span><div class="cat-name">Home & Kitchen</div><div class="cat-count">890 products</div></div>
+        <div class="cat-card" onclick="filterCategory('Accessories')"><span class="cat-icon">⌚</span><div class="cat-name">Accessories</div><div class="cat-count">640 products</div></div>
+        <div class="cat-card" onclick="filterCategory('Books')"><span class="cat-icon">📚</span><div class="cat-name">Books</div><div class="cat-count">2,100 products</div></div>
+        <div class="cat-card" onclick="filterCategory('Grocery')"><span class="cat-icon">🛒</span><div class="cat-name">Grocery</div><div class="cat-count">450 products</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="background:var(--bg2)">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Top Picks</span>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Handpicked products loved by our customers</p>
+        <div class="divider"></div>
+      </div>
+      <div class="products-grid" id="home-products"></div>
+      <div style="text-align:center;margin-top:36px">
+        <button class="btn-hero-primary" onclick="showPage('shop')" style="display:inline-flex"><i class="fas fa-arrow-right"></i> View All Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Our Promise</span>
+        <h2 class="section-title">Why Choose MIDC Store?</h2>
+        <p class="section-sub">We are committed to delivering the best shopping experience</p>
+        <div class="divider"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🚚</div><div class="why-title">Fast Delivery</div><p class="why-desc">Get your orders delivered within 1–3 business days across India with real-time tracking.</p></div>
+        <div class="why-card"><div class="why-icon">🔒</div><div class="why-title">Secure Payments</div><p class="why-desc">100% secure payment gateway with end-to-end encryption. Multiple payment options available.</p></div>
+        <div class="why-card"><div class="why-icon">⭐</div><div class="why-title">Quality Products</div><p class="why-desc">Every product passes strict quality checks before being listed. Satisfaction guaranteed.</p></div>
+        <div class="why-card"><div class="why-icon">↩️</div><div class="why-title">Easy Returns</div><p class="why-desc">Hassle-free 30-day returns. Not satisfied? We'll make it right, no questions asked.</p></div>
+        <div class="why-card"><div class="why-icon">💬</div><div class="why-title">24/7 Support</div><p class="why-desc">Our dedicated support team is available round the clock via WhatsApp, email, or phone.</p></div>
+        <div class="why-card"><div class="why-icon">🏷️</div><div class="why-title">Best Prices</div><p class="why-desc">We negotiate directly with manufacturers to bring you the lowest possible prices.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" style="background:var(--bg2)">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-sub">Real reviews from real customers</p>
+        <div class="divider"></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="reviewer"><div class="reviewer-avatar">P</div><div><div class="reviewer-name">Priya Sharma</div><div class="reviewer-loc">Mumbai, Maharashtra</div></div></div><div class="review-stars">★★★★★</div><p class="review-text">"Absolutely love shopping at MIDC Store! The delivery was super fast and the product quality is top-notch. Will definitely recommend to my friends."</p></div>
+        <div class="review-card"><div class="reviewer"><div class="reviewer-avatar">R</div><div><div class="reviewer-name">Rahul Patil</div><div class="reviewer-loc">Pune, Maharashtra</div></div></div><div class="review-stars">★★★★★</div><p class="review-text">"Best prices I've found online! The return process was effortless and the customer support team was incredibly helpful. 5 stars!"</p></div>
+        <div class="review-card"><div class="reviewer"><div class="reviewer-avatar">A</div><div><div class="reviewer-name">Anjali Desai</div><div class="reviewer-loc">Nagpur, Maharashtra</div></div></div><div class="review-stars">★★★★☆</div><p class="review-text">"Great selection of products and the website is very easy to use. My order arrived ahead of schedule. Very happy with my experience."</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== SHOP PAGE ==================== -->
+<div id="page-shop" class="page">
+  <div class="page-hero" style="padding-top:calc(52px + 66px)">
+    <h2>Our Products</h2>
+    <p>Discover thousands of quality products at unbeatable prices</p>
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span><span>Shop</span></div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="shop-layout">
+        <aside class="sidebar">
+          <div class="sidebar-title">Filters</div>
+          <div class="filter-group">
+            <span class="filter-label">Category</span>
+            <label class="filter-check"><input type="checkbox" checked> Electronics</label>
+            <label class="filter-check"><input type="checkbox" checked> Fashion</label>
+            <label class="filter-check"><input type="checkbox" checked> Home & Kitchen</label>
+            <label class="filter-check"><input type="checkbox" checked> Accessories</label>
+            <label class="filter-check"><input type="checkbox" checked> Books</label>
+            <label class="filter-check"><input type="checkbox" checked> Grocery</label>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Price Range</span>
+            <div class="price-range">
+              <div class="price-inputs">
+                <input class="price-input" type="number" placeholder="Min ₹" value="0">
+                <input class="price-input" type="number" placeholder="Max ₹" value="50000">
+              </div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Rating</span>
+            <label class="filter-check"><input type="checkbox"> ★★★★★ (5)</label>
+            <label class="filter-check"><input type="checkbox" checked> ★★★★☆ (4+)</label>
+            <label class="filter-check"><input type="checkbox" checked> ★★★☆☆ (3+)</label>
+          </div>
+          <button class="btn-add-cart" onclick="showToast('Filters applied!','success')">Apply Filters</button>
+        </aside>
+        <div class="shop-main">
+          <div class="shop-toolbar">
+            <span class="result-count">Showing <strong>48</strong> products</span>
+            <select class="sort-select" onchange="showToast('Sorting applied','success')">
+              <option>Sort: Popularity</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest First</option>
+            </select>
+            <div class="view-btns">
+              <button class="view-btn active"><i class="fas fa-th"></i></button>
+              <button class="view-btn"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+          <div class="products-grid" id="shop-products"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CART PAGE ==================== -->
+<div id="page-cart" class="page">
+  <div class="page-hero" style="padding-top:calc(52px + 66px)">
+    <h2>Shopping Cart</h2>
+    <p>Review your selected items</p>
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span><span>Cart</span></div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="cart-layout">
+        <div>
+          <div class="cart-items">
+            <div class="cart-header"><h3>Cart Items (3)</h3><span class="clear-cart" onclick="showToast('Cart cleared','success')">Clear All</span></div>
+            <div class="cart-item">
+              <div class="cart-item-img">📱</div>
+              <div>
+                <div class="cart-item-name">Wireless Bluetooth Earphones Pro</div>
+                <div class="cart-item-price">₹1,299</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty(this,-1)"><i class="fas fa-minus"></i></button>
+                  <span class="qty-num">2</span>
+                  <button class="qty-btn" onclick="changeQty(this,1)"><i class="fas fa-plus"></i></button>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="showToast('Item removed','success')"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="cart-item">
+              <div class="cart-item-img">👕</div>
+              <div>
+                <div class="cart-item-name">Men's Slim Fit Cotton T-Shirt</div>
+                <div class="cart-item-price">₹499</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty(this,-1)"><i class="fas fa-minus"></i></button>
+                  <span class="qty-num">1</span>
+                  <button class="qty-btn" onclick="changeQty(this,1)"><i class="fas fa-plus"></i></button>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="showToast('Item removed','success')"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="cart-item">
+              <div class="cart-item-img">📚</div>
+              <div>
+                <div class="cart-item-name">JavaScript: The Good Parts</div>
+                <div class="cart-item-price">₹349</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty(this,-1)"><i class="fas fa-minus"></i></button>
+                  <span class="qty-num">1</span>
+                  <button class="qty-btn" onclick="changeQty(this,1)"><i class="fas fa-plus"></i></button>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="showToast('Item removed','success')"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cart-summary">
+            <div class="summary-title">Order Summary</div>
+            <div class="summary-row"><span>Subtotal (4 items)</span><span>₹3,446</span></div>
+            <div class="summary-row"><span>Delivery Charges</span><span style="color:var(--success)">FREE</span></div>
+            <div class="summary-row"><span>Discount</span><span style="color:var(--danger)">- ₹200</span></div>
+            <div class="summary-row"><span>GST (18%)</span><span>₹584</span></div>
+            <div class="summary-total"><span>Total</span><span>₹3,830</span></div>
+            <div class="coupon-row">
+              <input class="coupon-input" type="text" placeholder="Enter coupon code">
+              <button class="btn-apply" onclick="showToast('Coupon SAVE20 applied! 20% off','success')">Apply</button>
+            </div>
+            <button class="btn-checkout" onclick="showPage('checkout')"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CHECKOUT PAGE ==================== -->
+<div id="page-checkout" class="page">
+  <div class="page-hero" style="padding-top:calc(52px + 66px)">
+    <h2>Checkout</h2>
+    <p>Complete your order securely</p>
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span><a onclick="showPage('cart')">Cart</a><span>›</span><span>Checkout</span></div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="checkout-layout">
+        <div>
+          <div class="checkout-form-card">
+            <div class="form-section-title"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Delivery Address</div>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" type="text" placeholder="Enter your full name"></div>
+              <div class="form-group"><label class="form-label">Phone Number *</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+              <div class="form-group form-full"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+              <div class="form-group form-full"><label class="form-label">Full Address *</label><textarea class="form-textarea form-input" placeholder="House/Flat No., Street, Locality"></textarea></div>
+              <div class="form-group"><label class="form-label">City *</label><input class="form-input" type="text" placeholder="City"></div>
+              <div class="form-group"><label class="form-label">State *</label>
+                <select class="form-select">
+                  <option>Maharashtra</option><option>Delhi</option><option>Gujarat</option><option>Karnataka</option><option>Tamil Nadu</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label">PIN Code *</label><input class="form-input" type="text" placeholder="6-digit PIN"></div>
+            </div>
+          </div>
+          <div class="checkout-form-card" style="margin-top:18px">
+            <div class="form-section-title"><i class="fas fa-credit-card" style="color:var(--secondary)"></i> Payment Method</div>
+            <div class="payment-options">
+              <label class="payment-option selected"><input type="radio" name="pay" checked><span class="picon">📱</span><span class="pmethod">UPI (Google Pay, PhonePe, etc.)</span></label>
+              <label class="payment-option"><input type="radio" name="pay"><span class="picon">💳</span><span class="pmethod">Credit Card</span></label>
+              <label class="payment-option"><input type="radio" name="pay"><span class="picon">🏦</span><span class="pmethod">Debit Card</span></label>
+              <label class="payment-option"><input type="radio" name="pay"><span class="picon">🌐</span><span class="pmethod">Net Banking</span></label>
+              <label class="payment-option"><input type="radio" name="pay"><span class="picon">💵</span><span class="pmethod">Cash on Delivery</span></label>
+            </div>
+            <button class="btn-checkout" onclick="placeOrder()"><i class="fas fa-check-circle"></i> Place Order — ₹3,830</button>
+          </div>
+        </div>
+        <div>
+          <div class="cart-summary">
+            <div class="summary-title">Order Summary</div>
+            <div style="margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:1.5rem">📱</span><div><div style="font-size:.88rem;font-weight:500">Wireless Earphones Pro × 2</div><div style="font-size:.82rem;color:var(--text3)">₹2,598</div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:1.5rem">👕</span><div><div style="font-size:.88rem;font-weight:500">Men's Slim Fit T-Shirt × 1</div><div style="font-size:.82rem;color:var(--text3)">₹499</div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 0"><span style="font-size:1.5rem">📚</span><div><div style="font-size:.88rem;font-weight:500">JavaScript: The Good Parts × 1</div><div style="font-size:.82rem;color:var(--text3)">₹349</div></div></div>
+            </div>
+            <div class="summary-row"><span>Subtotal</span><span>₹3,446</span></div>
+            <div class="summary-row"><span>Delivery</span><span style="color:var(--success)">FREE</span></div>
+            <div class="summary-row"><span>GST</span><span>₹584</span></div>
+            <div class="summary-row"><span>Discount</span><span style="color:var(--danger)">-₹200</span></div>
+            <div class="summary-total"><span>Total</span><span>₹3,830</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== AUTH PAGE ==================== -->
+<div id="page-auth" class="page">
+  <div style="background:var(--bg2);min-height:100vh;display:flex;align-items:center;padding:calc(66px + 40px) 24px 40px">
+    <div style="width:100%;max-width:420px;margin:0 auto">
+      <div class="auth-card">
+        <div class="auth-logo"><div class="logo" style="justify-content:center;font-size:1.7rem"><div class="logo-icon"><i class="fas fa-store"></i></div>MIDC<span style="color:var(--secondary)">Store</span></div></div>
+        <div id="auth-login">
+          <h2 class="auth-title" style="text-align:center">Welcome Back!</h2>
+          <p class="auth-sub">Sign in to access your account</p>
+          <div class="auth-form">
+            <div class="form-group"><label class="form-label">Email / Phone</label><input class="form-input" type="text" placeholder="Enter your email or phone"></div>
+            <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Enter your password"></div>
+            <div class="auth-links"><label style="display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer"><input type="checkbox" style="accent-color:var(--primary)"> Remember me</label><a onclick="showToast('Password reset link sent!','success')">Forgot Password?</a></div>
+            <button class="auth-btn" onclick="showToast('Login successful! Welcome back.','success')">Sign In</button>
+            <div class="auth-divider">or continue with</div>
+            <button class="auth-btn" style="background:white;color:#333;border:1.5px solid var(--border)" onclick="showToast('Google sign-in coming soon','success')"><i class="fab fa-google" style="color:#EA4335"></i> Continue with Google</button>
+          </div>
+          <div class="auth-switch">Don't have an account? <a onclick="toggleAuth('register')">Create one</a></div>
+        </div>
+        <div id="auth-register" style="display:none">
+          <h2 class="auth-title" style="text-align:center">Create Account</h2>
+          <p class="auth-sub">Join MIDC Store today</p>
+          <div class="auth-form">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your full name"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Create a password"></div>
+            <button class="auth-btn" onclick="showToast('Account created! Welcome to MIDC Store!','success')">Create Account</button>
+          </div>
+          <div class="auth-switch">Already have an account? <a onclick="toggleAuth('login')">Sign In</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WISHLIST PAGE ==================== -->
+<div id="page-wishlist" class="page">
+  <div class="page-hero" style="padding-top:calc(52px + 66px)">
+    <h2>My Wishlist</h2>
+    <p>Products you've saved for later</p>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="products-grid" id="wishlist-products"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="page-contact" class="page">
+  <div class="page-hero" style="padding-top:calc(52px + 66px)">
+    <h2>Contact Us</h2>
+    <p>We'd love to hear from you</p>
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span><span>Contact</span></div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="checkout-form-card">
+          <div class="form-section-title">Send Us a Message</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your name"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label class="form-label">Subject</label><input class="form-input" type="text" placeholder="How can we help?"></div>
+            <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea form-input" rows="5" placeholder="Type your message here..."></textarea></div>
+            <button class="btn-checkout" onclick="showToast('Message sent! We\'ll reply within 24 hours.','success')"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </div>
+        </div>
+        <div>
+          <div class="contact-info">
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div class="contact-item-text"><div class="label">Email</div><div class="value">support@midcstore.in</div></div></div>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-phone"></i></div><div class="contact-item-text"><div class="label">Phone</div><div class="value">+91 98765 43210</div></div></div>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-clock"></i></div><div class="contact-item-text"><div class="label">Support Hours</div><div class="value">Mon–Sat, 9 AM – 7 PM</div></div></div>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-item-text"><div class="label">Office Address</div><div class="value">MIDC Industrial Area, Pune, Maharashtra – 411019</div></div></div>
+            <div class="map-placeholder"><i class="fas fa-map-marked-alt"></i><span>MIDC Industrial Area, Pune</span><span style="font-size:.75rem">Interactive map would load here</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="page-admin" class="page">
+  <div style="padding-top:66px;display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 66px)">
+    <div class="admin-sidebar">
+      <div style="padding:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px">
+        <div style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:1.05rem">Admin Panel</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5)">MIDC Store</div>
+      </div>
+      <div class="admin-sidebar-title">Main Menu</div>
+      <div class="admin-nav-item active"><i class="fas fa-tachometer-alt"></i>Dashboard</div>
+      <div class="admin-nav-item"><i class="fas fa-box"></i>Products</div>
+      <div class="admin-nav-item"><i class="fas fa-th-large"></i>Categories</div>
+      <div class="admin-nav-item"><i class="fas fa-shopping-bag"></i>Orders</div>
+      <div class="admin-nav-item"><i class="fas fa-users"></i>Customers</div>
+      <div class="admin-nav-item"><i class="fas fa-chart-bar"></i>Analytics</div>
+      <div class="admin-nav-item"><i class="fas fa-warehouse"></i>Inventory</div>
+      <div class="admin-nav-item"><i class="fas fa-tag"></i>Coupons</div>
+      <div class="admin-nav-item"><i class="fas fa-cog"></i>Settings</div>
+    </div>
+    <div class="admin-main">
+      <div class="admin-header">
+        <div class="admin-title">Dashboard Overview</div>
+        <div class="admin-sub">Welcome back, Admin. Here's what's happening today.</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-shopping-bag"></i></div><div><div class="stat-num">1,284</div><div class="stat-lbl">Total Orders</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-rupee-sign"></i></div><div><div class="stat-num">₹4.8L</div><div class="stat-lbl">Revenue (Month)</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-users"></i></div><div><div class="stat-num">50,210</div><div class="stat-lbl">Total Customers</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fas fa-box-open"></i></div><div><div class="stat-num">12</div><div class="stat-lbl">Low Stock Items</div></div></div>
+      </div>
+      <div class="admin-table-card">
+        <div class="admin-table-header"><span class="admin-table-title">Recent Orders</span><button class="action-btn edit" onclick="showToast('Exporting...','success')">Export CSV</button></div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>#MID1024</td><td>Priya Sharma</td><td>Bluetooth Earphones</td><td>₹1,299</td><td><span class="status-badge delivered">Delivered</span></td><td>07 Jun 2026</td><td><div class="action-btns"><button class="action-btn edit">View</button><button class="action-btn delete">Delete</button></div></td></tr>
+              <tr><td>#MID1023</td><td>Rahul Patil</td><td>Cotton T-Shirt</td><td>₹499</td><td><span class="status-badge processing">Processing</span></td><td>07 Jun 2026</td><td><div class="action-btns"><button class="action-btn edit">View</button><button class="action-btn delete">Delete</button></div></td></tr>
+              <tr><td>#MID1022</td><td>Anjali Desai</td><td>JS Book</td><td>₹349</td><td><span class="status-badge pending">Pending</span></td><td>06 Jun 2026</td><td><div class="action-btns"><button class="action-btn edit">View</button><button class="action-btn delete">Delete</button></div></td></tr>
+              <tr><td>#MID1021</td><td>Suresh Kumar</td><td>Smart Watch</td><td>₹3,499</td><td><span class="status-badge delivered">Delivered</span></td><td>06 Jun 2026</td><td><div class="action-btns"><button class="action-btn edit">View</button><button class="action-btn delete">Delete</button></div></td></tr>
+              <tr><td>#MID1020</td><td>Meera Joshi</td><td>Kitchen Set</td><td>₹1,799</td><td><span class="status-badge cancelled">Cancelled</span></td><td>05 Jun 2026</td><td><div class="action-btns"><button class="action-btn edit">View</button><button class="action-btn delete">Delete</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;margin-bottom:14px"><div class="logo-icon"><i class="fas fa-store"></i></div>MIDC<span style="color:var(--secondary)">Store</span></div>
+        <p>Your trusted online shopping destination. Quality products, secure payments, and fast delivery across India.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#"><i class="fab fa-facebook-f"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-twitter"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-youtube"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a onclick="showPage('home')">Home</a>
+          <a onclick="showPage('shop')">Shop</a>
+          <a onclick="showPage('cart')">Cart</a>
+          <a onclick="showPage('contact')">Contact</a>
+          <a onclick="showPage('admin')">Admin</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Categories</div>
+        <div class="footer-links">
+          <a>Electronics</a><a>Fashion</a><a>Home & Kitchen</a><a>Accessories</a><a>Books</a><a>Grocery</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a>Track Order</a><a>Return Policy</a><a>Privacy Policy</a><a>Terms of Service</a><a>FAQs</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MIDC Store. All rights reserved.</span>
+      <span>Made with ❤️ in Maharashtra, India</span>
+      <span>GST: 27XXXXXX1Z5</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== PRODUCT DATA =====
+const products = [
+  {id:1,name:'Wireless Bluetooth Earphones Pro',price:1299,old:2499,discount:48,rating:4.5,count:2341,emoji:'🎧',cat:'Electronics',badge:'Best Seller'},
+  {id:2,name:'Men\'s Slim Fit Cotton T-Shirt',price:499,old:899,discount:44,rating:4.2,count:1892,emoji:'👕',cat:'Fashion',badge:'Trending'},
+  {id:3,name:'Non-Stick Kadai Set (3pcs)',price:899,old:1499,discount:40,rating:4.6,count:987,emoji:'🍳',cat:'Home',badge:'Hot'},
+  {id:4,name:'Smart Watch Series X',price:3499,old:5999,discount:42,rating:4.4,count:765,emoji:'⌚',cat:'Accessories',badge:'New'},
+  {id:5,name:'JavaScript: The Good Parts',price:349,old:599,discount:42,rating:4.8,count:3201,emoji:'📚',cat:'Books',badge:'Top Rated'},
+  {id:6,name:'Organic Green Tea (100 Bags)',price:199,old:349,discount:43,rating:4.3,count:2109,emoji:'🍵',cat:'Grocery',badge:'Organic'},
+  {id:7,name:'USB-C Fast Charger 65W',price:599,old:1199,discount:50,rating:4.5,count:1543,emoji:'🔌',cat:'Electronics',badge:'50% OFF'},
+  {id:8,name:'Women\'s Kurti Set',price:799,old:1499,discount:47,rating:4.1,count:894,emoji:'👗',cat:'Fashion',badge:'New'},
+];
+
+const wishlistItems = [products[0], products[3]];
+let cartCount = 3;
+let wishlist = new Set([1,4]);
+
+function renderProductCard(p,isWishlist=false){
+  const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating%1?'½':'') + '☆'.repeat(5-Math.ceil(p.rating));
+  return `<div class="product-card">
+    <div class="product-img-wrap">
+      <span style="font-size:4rem">${p.emoji}</span>
+      ${p.badge?`<span class="product-badge">${p.badge}</span>`:''}
+      <button class="wishlist-btn ${wishlist.has(p.id)?'active':''}" onclick="toggleWishlist(${p.id},this)">
+        <i class="fa${wishlist.has(p.id)?'s':'r'} fa-heart"></i>
+      </button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-rating"><span class="stars">${stars}</span><span class="rating-count">(${p.count.toLocaleString()})</span></div>
+      <div class="product-price-row">
+        <span class="product-price">₹${p.price.toLocaleString()}</span>
+        <span class="product-old-price">₹${p.old.toLocaleString()}</span>
+        <span class="product-discount">${p.discount}% off</span>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart('${p.name}')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  const homeEl = document.getElementById('home-products');
+  const shopEl = document.getElementById('shop-products');
+  const wishEl = document.getElementById('wishlist-products');
+  if(homeEl) homeEl.innerHTML = products.slice(0,8).map(p=>renderProductCard(p)).join('');
+  if(shopEl) shopEl.innerHTML = products.map(p=>renderProductCard(p)).join('');
+  if(wishEl) wishEl.innerHTML = wishlistItems.map(p=>renderProductCard(p,true)).join('');
+}
+
+function toggleWishlist(id,btn){
+  if(wishlist.has(id)){
+    wishlist.delete(id);
+    btn.classList.remove('active');
+    btn.innerHTML='<i class="far fa-heart"></i>';
+    showToast('Removed from wishlist','success');
+  } else {
+    wishlist.add(id);
+    btn.classList.add('active');
+    btn.innerHTML='<i class="fas fa-heart"></i>';
+    showToast('Added to wishlist ❤️','success');
+  }
+}
+
+function addToCart(name){
+  cartCount++;
+  document.getElementById('cart-count').textContent=cartCount;
+  showToast(`"${name.substring(0,28)}..." added to cart 🛒`,'success');
+}
+
+// ===== PAGE NAVIGATION =====
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+name);
+  if(el){
+    el.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  // hide footer for admin
+  const footer = document.getElementById('main-footer');
+  if(footer) footer.style.display = name==='admin'?'none':'';
+  renderProducts();
+}
+
+function filterCategory(cat){
+  showPage('shop');
+  showToast(`Showing: ${cat}`,'success');
+}
+
+// ===== AUTH =====
+function toggleAuth(type){
+  document.getElementById('auth-login').style.display = type==='login'?'block':'none';
+  document.getElementById('auth-register').style.display = type==='register'?'block':'none';
+}
+
+// ===== CART QTY =====
+function changeQty(btn,delta){
+  const num = btn.parentElement.querySelector('.qty-num');
+  let v = parseInt(num.textContent)+delta;
+  if(v<1)v=1;
+  num.textContent=v;
+}
+
+// ===== DARK MODE =====
+function toggleDark(){
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('dark-icon').className = isDark?'fas fa-moon':'fas fa-sun';
+}
+
+// ===== TOAST =====
+function showToast(msg,type='success'){
+  const cont = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className=`toast ${type}`;
+  t.innerHTML=`<span class="toast-icon"><i class="fas fa-${type==='success'?'check-circle':'exclamation-circle'}"></i></span><span class="toast-msg">${msg}</span>`;
+  cont.appendChild(t);
+  setTimeout(()=>{t.remove()},3200);
+}
+
+// ===== ORDER =====
+function placeOrder(){
+  showToast('🎉 Order placed successfully! You\'ll receive a confirmation SMS.','success');
+  setTimeout(()=>showPage('home'),1500);
+}
+
+// ===== PAYMENT OPTIONS =====
+document.querySelectorAll('.payment-option').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+// ===== ADMIN NAV =====
+document.querySelectorAll('.admin-nav-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.admin-nav-item').forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+    showToast(`Viewing: ${this.textContent.trim()}`,'success');
+  });
+});
+
+// ===== INIT =====
+renderProducts();
+</script>
+</body>
+</html>
